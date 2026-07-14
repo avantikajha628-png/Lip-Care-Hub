@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lip Care Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SECTION 1: HOME ===================== -->
+  <section id="home" class="screen active">
+    <div class="home-wrap">
+      <h1 class="home-title">Lip Care <span>Hub</span></h1>
+
+      <div class="home-content">
+        <div class="home-text">
+          <p class="hook">Glaze. Glow. Repeat. <span aria-hidden="true">✨</span></p>
+          <p class="tagline">
+            Built for the person who needs a dependable lip balm in their pocket
+            at all times. We focus on high-performance formulas that deliver
+            instant relief and all-day hydration. Clean, effective, and
+            straightforward — discover the essential nourishment your lips
+            need to battle dryness and lock in moisture.
+          </p>
+          <p class="hero-line">The 24/7 hydration hero your daily routine can't live without.</p>
+          <button id="startBtn" class="btn-primary">Get Started</button>
+        </div>
+
+        <div class="home-art" aria-hidden="true">
+          <!-- Photo by Dear Scrub on Unsplash — free to use under the Unsplash License -->
+          <img
+            id="heroPhoto"
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1672883435480-81b9f385654e?auto=format&fit=crop&w=800&q=80"
+            alt="A tin of lip balm"
+            onerror="this.style.display='none'; document.getElementById('heroSvgFallback').style.display='flex';"
+          />
+          <div id="heroSvgFallback" class="hero-svg-fallback">
+          <svg viewBox="0 0 300 320" class="hero-swatch">
+            <defs>
+              <linearGradient id="tubeShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="16%" stop-color="#fbeceb"/>
+                <stop offset="50%" stop-color="var(--blush)"/>
+                <stop offset="85%" stop-color="#dba0a4"/>
+                <stop offset="100%" stop-color="#c98a8f"/>
+              </linearGradient>
+              <linearGradient id="balmShade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd9c9"/>
+                <stop offset="100%" stop-color="var(--berry)"/>
+              </linearGradient>
+              <radialGradient id="bgGlow" cx="50%" cy="42%" r="60%">
+                <stop offset="0%" stop-color="var(--blush)" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="var(--blush)" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5E1F2C" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <rect width="300" height="320" fill="url(#bgGlow)"/>
+            <ellipse cx="150" cy="282" rx="80" ry="14" fill="#5E1F2C" opacity="0.12"/>
+
+            <g filter="url(#softShadow)">
+              <!-- cap resting beside the tube -->
+              <g transform="translate(56,214) rotate(-12)">
+                <rect x="0" y="0" width="92" height="34" rx="17" fill="var(--berry)"/>
+                <rect x="0" y="0" width="92" height="12" rx="6" fill="#ffffff" opacity="0.25"/>
+              </g>
+
+              <!-- main tube -->
+              <rect x="118" y="90" width="64" height="150" rx="20" fill="url(#tubeShade)"/>
+              <rect x="129" y="100" width="9" height="122" rx="4.5" fill="#ffffff" opacity="0.55"/>
+              <rect x="127" y="150" width="46" height="32" rx="6" fill="#ffffff"/>
+              <text x="150" y="167" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="var(--berry)" text-anchor="middle" letter-spacing="1">LIP</text>
+              <text x="150" y="177" font-family="Poppins, sans-serif" font-size="6.5" font-weight="500" fill="var(--berry)" text-anchor="middle" opacity="0.75" letter-spacing="1.5">CARE</text>
+
+              <!-- balm bullet peeking out of the top -->
+              <path d="M126 92 Q150 38 174 92 Z" fill="url(#balmShade)"/>
+              <ellipse cx="150" cy="91" rx="24" ry="7" fill="var(--berry-dark)" opacity="0.2"/>
+            </g>
+
+            <!-- floating accents -->
+            <circle cx="232" cy="118" r="6" fill="var(--gold)" opacity="0.6"/>
+            <circle cx="54" cy="98" r="5" fill="var(--sage)" opacity="0.6"/>
+            <circle cx="246" cy="222" r="4" fill="var(--berry)" opacity="0.35"/>
+          </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2: QUIZ ===================== -->
+  <section id="quiz" class="screen">
+    <div class="quiz-card">
+
+      <div class="card-nav">
+        <button id="quizBackArrow" class="back-arrow" aria-label="Go back">&larr;</button>
+      </div>
+
+      <div class="swatch-track" id="swatchTrack" aria-hidden="true">
+        <span class="swatch"></span>
+        <span class="swatch"></span>
+        <span class="swatch"></span>
+        <span class="swatch"></span>
+      </div>
+
+      <div class="quiz-step" data-step="0">
+        <p class="eyebrow">Question 1 of 4</p>
+        <h2>What's your lip type?</h2>
+        <div class="options" data-field="lipType">
+          <button class="option" data-value="dry">Dry &amp; flaky</button>
+          <button class="option" data-value="chapped">Chapped &amp; cracked</button>
+          <button class="option" data-value="normal">Normal / balanced</button>
+          <button class="option" data-value="pigmented">Pigmented / uneven tone</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="1">
+        <p class="eyebrow">Question 2 of 4</p>
+        <h2>Do you want SPF protection?</h2>
+        <div class="options" data-field="needSpf">
+          <button class="option" data-value="true">Yes, protect me</button>
+          <button class="option" data-value="false">No, not needed</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="2">
+        <p class="eyebrow">Question 3 of 4</p>
+        <h2>Do you want a tinted balm?</h2>
+        <div class="options" data-field="wantTint">
+          <button class="option" data-value="true">Yes, a wash of color</button>
+          <button class="option" data-value="false">No, keep it clear</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <p class="eyebrow">Question 4 of 4</p>
+        <h2>Pick your favorite flavor</h2>
+        <div class="options" data-field="flavor">
+          <button class="option" data-value="vanilla">Vanilla</button>
+          <button class="option" data-value="mint">Mint</button>
+          <button class="option" data-value="strawberry">Strawberry</button>
+          <button class="option" data-value="chocolate">Chocolate</button>
+          <button class="option" data-value="coconut">Coconut</button>
+          <button class="option" data-value="coffee">Coffee</button>
+          <button class="option" data-value="unflavored">Unflavored</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3: RECOMMENDATION ===================== -->
+  <section id="result" class="screen">
+    <div class="result-card">
+      <div class="card-nav">
+        <button id="resultBackArrow" class="back-arrow" aria-label="Go back to quiz">&larr;</button>
+      </div>
+      <p class="eyebrow">Your match</p>
+      <h2 id="resultName">—</h2>
+
+      <div class="result-body">
+        <svg id="balmIcon" viewBox="0 0 120 160" class="balm-icon">
+          <rect x="30" y="60" width="60" height="80" rx="10" fill="var(--icon-color, #8C2F42)"/>
+          <rect x="38" y="20" width="44" height="46" rx="8" fill="var(--icon-color, #8C2F42)" opacity="0.85"/>
+          <rect x="30" y="58" width="60" height="10" rx="4" fill="#3A2A2A" opacity="0.15"/>
+        </svg>
+
+        <div class="result-details">
+          <p class="price" id="resultPrice">₹0</p>
+
+          <h3>Ingredients</h3>
+          <ul id="resultIngredients" class="pill-list"></ul>
+
+          <h3>Benefits</h3>
+          <ul id="resultBenefits" class="benefit-list"></ul>
+        </div>
+      </div>
+
+      <button id="retakeBtn" class="btn-primary">Retake the quiz</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
